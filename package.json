@@ -1,0 +1,20 @@
+{
+  "name": "doorway-listing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/overpass": "^5.3.1",
+    "@fontsource/doto": "^5.3.1",
+    "astro": "^5.18.2",
+    "three": "^0.187.0",
+    "three-gpu-pathtracer": "^0.0.27",
+    "three-mesh-bvh": "^0.9.18"
+  }
+}
