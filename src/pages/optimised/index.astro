@@ -4,6 +4,8 @@ import Stage from '../../components/Stage.astro';
 import Icons from '../../components/Icons.astro';
 import { listing as L } from '../../data/listing.js';
 const base = import.meta.env.BASE_URL;
+// 20261212T103000 -> 2026-12-12T10:30:00+11:00 (Melbourne daylight time)
+const iso = (t) => `${t.slice(0,4)}-${t.slice(4,6)}-${t.slice(6,8)}T${t.slice(9,11)}:${t.slice(11,13)}:00+11:00`;
 const desc = `${L.type} for sale by auction, ${L.auction.text}. Price guide ${L.priceGuide.text}. ${L.beds} bed, ${L.baths} bath, ${L.cars} car, internal living ${L.internalArea} m², land ${L.landArea} m². Inspections ${L.inspections.map(i => i.text).join(' and ')}.`;
 const jsonld = {
   '@context': 'https://schema.org',
@@ -26,7 +28,7 @@ const jsonld = {
   },
   event: [
     { '@type': 'Event', name: 'Auction', startDate: L.auction.iso, location: { '@type': 'Place', name: L.addressLine } },
-    ...L.inspections.map(i => ({ '@type': 'Event', name: 'Open for inspection', startDate: i.start, endDate: i.end, location: { '@type': 'Place', name: L.addressLine } })),
+    ...L.inspections.map(i => ({ '@type': 'Event', name: 'Open for inspection', startDate: iso(i.start), endDate: iso(i.end), location: { '@type': 'Place', name: L.addressLine } })),
   ],
 };
 ---
@@ -37,8 +39,8 @@ const jsonld = {
       <dl class="facts-bar" aria-label="Sale details">
         <div><dt class="label">Price guide</dt><dd>{L.priceGuide.text}<small>Statement of Information, {L.priceGuide.soiDate}</small></dd></div>
         <div><dt class="label">Status</dt><dd>For sale by auction<small>Not under offer</small></dd></div>
-        <div><dt class="label">Auction</dt><dd>Sat 20 Dec, 11:00 am<small>On site</small></dd></div>
-        <div><dt class="label">Inspections</dt><dd>Sat 13 Dec, 10:30–11:00 am<small>Wed 17 Dec, 5:30–6:00 pm</small></dd></div>
+        <div><dt class="label">Auction</dt><dd>Sat 19 Dec, 11:00 am<small>On site</small></dd></div>
+        <div><dt class="label">Inspections</dt><dd>Sat 12 Dec, 10:30–11:00 am<small>Wed 16 Dec, 5:30–6:00 pm</small></dd></div>
       </dl>
       <div class="hero-actions">
         <a class="btn btn-solid" href={`${base}${L.inspections[0].file}`} download><Icons name="calendar" />Add Sat inspection to calendar</a>

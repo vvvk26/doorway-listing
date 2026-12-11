@@ -12,10 +12,10 @@ export const listing = {
   internalArea: 112, // m², from the floor plan
   landArea: 165, // m²
   priceGuide: { min: 780000, max: 850000, text: '$780,000 – $850,000', soiDate: '8 Dec 2026', soiDateISO: '2026-12-08' },
-  auction: { text: 'Saturday 20 December 2026, 11:00 am, on site', short: 'SAT 20 DEC · 11:00 AM', iso: '2026-12-20T11:00:00+11:00' },
+  auction: { text: 'Saturday 19 December 2026, 11:00 am, on site', short: 'SAT 19 DEC · 11:00 AM', iso: '2026-12-19T11:00:00+11:00' },
   inspections: [
-    { short: 'SAT 13 DEC · 10:30–11:00 AM', text: 'Saturday 13 December, 10:30–11:00 am', start: '20261213T103000', end: '20261213T110000', file: 'inspection-2026-12-13.ics' },
-    { short: 'WED 17 DEC · 5:30–6:00 PM', text: 'Wednesday 17 December, 5:30–6:00 pm', start: '20261217T173000', end: '20261217T180000', file: 'inspection-2026-12-17.ics' },
+    { short: 'SAT 12 DEC · 10:30–11:00 AM', text: 'Saturday 12 December, 10:30–11:00 am', start: '20261212T103000', end: '20261212T110000', file: 'inspection-2026-12-12.ics' },
+    { short: 'WED 16 DEC · 5:30–6:00 PM', text: 'Wednesday 16 December, 5:30–6:00 pm', start: '20261216T173000', end: '20261216T180000', file: 'inspection-2026-12-16.ics' },
   ],
   status: 'For sale by auction. Not under offer.',
   conditions: {
