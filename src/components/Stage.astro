@@ -1,0 +1,41 @@
+---
+// Shared cinematic stage: sticky 3D model, hero, three chapters. Version-specific bits come in through slots.
+---
+<div class="stage">
+  <div class="stage-canvas"><canvas id="scene" aria-hidden="true"></canvas></div>
+  <div class="stage-scroll">
+    <section class="hero" aria-labelledby="addr">
+      <div>
+        <h1 id="addr">3/27 Wren Mews</h1>
+        <p class="where label">Northcote VIC 3070 · <slot name="type" /></p>
+      </div>
+      <div class="hero-foot">
+        <slot name="hero" />
+      </div>
+    </section>
+    <section class="chapter" aria-labelledby="c1">
+      <div class="panel">
+        <p class="label">The street</p>
+        <h2 id="c1">The quiet end of Wren Mews.</h2>
+        <p>A new single-level townhouse in a small group of homes off a quiet shared driveway, a short walk from the cafes, shops and trams of High Street.</p>
+      </div>
+    </section>
+    <section class="chapter right" aria-labelledby="c2">
+      <div class="panel">
+        <p class="label">The light</p>
+        <h2 id="c2">Light from above.</h2>
+        <p>The ceiling rises with the roof to a strip of high windows across the front, and every bedroom has its own window, so light reaches all the way in.</p>
+      </div>
+    </section>
+    <section class="chapter" aria-labelledby="c3">
+      <div class="panel">
+        <p class="label">The plan</p>
+        <slot name="plan" />
+      </div>
+    </section>
+    <section class="chapter right" aria-hidden="true"><div></div></section>
+  </div>
+</div>
+<script>
+  import '../scripts/scene.js';
+</script>

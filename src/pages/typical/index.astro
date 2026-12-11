@@ -1,0 +1,97 @@
+---
+// Typical listing: same facts and look, presented the way many agency sites do.
+//  D1 "Contact agent"; copy says "offers over $750k"; stale meta "$720,000"; real range only on the Statement of Information
+//  D2 status as an image badge; inspection times only in a script-filled widget
+//  D3 conditions in a collapsed section loaded by script
+//  D4 copy says "approx 120m²"; 112 m² only inside the floor plan image (and the 3D labels)
+//  B  key facts and structured data added by script; structured data has no price
+import Layout from '../../layouts/Layout.astro';
+import Stage from '../../components/Stage.astro';
+import Icons from '../../components/Icons.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Layout overlay title="3/27 Wren Mews, Northcote · Doorway" description="Stylish townhouse living in the heart of Northcote. Price guide $720,000. Contact agent for details." version="typical">
+  <Stage>
+    <Fragment slot="type"><span id="key-facts">Townhouse</span></Fragment>
+    <Fragment slot="hero">
+      <dl class="facts-bar" aria-label="Sale details">
+        <div><dt class="label">Price</dt><dd>Contact agent</dd></div>
+        <div><dt class="label">Status</dt><dd><img class="badge-img" src={`${base}img/badge-auction.svg`} alt="" /></dd></div>
+        <div><dt class="label">Inspections</dt><dd>By appointment</dd></div>
+        <div><dt class="label">Agent</dt><dd>Doorway Northcote</dd></div>
+      </dl>
+      <div class="hero-actions">
+        <button class="btn btn-solid" type="button" id="book"><Icons name="calendar" />Book an inspection</button>
+        <a class="btn btn-line" href="mailto:northcote@doorway.example"><Icons name="mail" />Enquire</a>
+        <span class="hint label"><Icons name="drag" />Drag to turn the house · scroll to look inside</span>
+      </div>
+      <div class="widget" id="inspection-widget" hidden aria-live="polite"></div>
+    </Fragment>
+    <Fragment slot="plan">
+      <h2 id="c3">Approx 120m² of effortless living.</h2>
+      <p>Generous open-plan living and kitchen, two robed bedrooms and a stylish bathroom with laundry.</p>
+    </Fragment>
+  </Stage>
+
+  <section class="paper" aria-labelledby="h-home">
+    <div class="split">
+      <div><p class="label">The home</p><h2 id="h-home">Townhouse living, made easy.</h2></div>
+      <div class="prose">
+        <p class="lead"><strong>Offers over $750k.</strong> Tucked away at the quiet end of Wren Mews, this light-filled townhouse delivers effortless low-maintenance living moments from High Street's cafes, shops and trams.</p>
+        <p>Approx 120m² of living across a generous open-plan living and kitchen zone, two robed bedrooms and a stylish bathroom with laundry. Private front garden and off-street parking complete the picture. Opportunities like this don't last. Inspect today!</p>
+        <p><a href={`${base}statement-of-information/`}>Statement of Information</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper" aria-labelledby="h-terms">
+    <div class="split">
+      <div><p class="label">Auction details</p><h2 id="h-terms">Terms of sale.</h2></div>
+      <details class="accordion" id="terms">
+        <summary>Auction terms</summary>
+        <div class="panel-body" id="terms-panel">Loading…</div>
+      </details>
+    </div>
+  </section>
+
+  <section class="paper" aria-labelledby="h-plan">
+    <div class="split">
+      <div><p class="label">Floor plan</p><h2 id="h-plan">Floor plan.</h2></div>
+      <figure class="plan-fig"><img src={`${base}img/floorplan-typical.png`} alt="Floor plan" width="1400" height="871" loading="lazy" /></figure>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ base }}>
+    // Key facts rendered client-side, as many listing templates do.
+    document.getElementById('key-facts').textContent = 'Townhouse · 2 bed · 1 bath · 1 car';
+
+    // Structured data injected after load, without price.
+    const ld = document.createElement('script');
+    ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'RealEstateListing', name: '3/27 Wren Mews, Northcote', about: { '@type': 'House', numberOfBedrooms: 2, address: { '@type': 'PostalAddress', addressLocality: 'Northcote', addressRegion: 'VIC' } } });
+    document.head.appendChild(ld);
+
+    // Inspection times only inside the booking widget.
+    const widget = document.getElementById('inspection-widget');
+    document.getElementById('book').addEventListener('click', async () => {
+      widget.hidden = false;
+      widget.textContent = 'Loading times…';
+      try {
+        const r = await fetch(`${base}data/inspections.json`);
+        const { inspections } = await r.json();
+        widget.innerHTML = '<strong>Choose a time</strong><ul>' + inspections.map(i => `<li>${i.label}, ${i.time}</li>`).join('') + '</ul>';
+      } catch { widget.textContent = 'Times could not load. Please call the agent on 0491 570 156.'; }
+    });
+
+    // Terms fetched when the section is opened.
+    document.getElementById('terms').addEventListener('toggle', async (e) => {
+      if (!e.target.open || e.target.dataset.loaded) return;
+      const p = document.getElementById('terms-panel');
+      try {
+        const r = await fetch(`${base}data/terms.json`);
+        p.innerHTML = (await r.json()).html;
+        e.target.dataset.loaded = '1';
+      } catch { p.textContent = 'Terms could not load. Please contact the agent.'; }
+    });
+  </script>
+</Layout>

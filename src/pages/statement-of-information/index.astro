@@ -1,0 +1,20 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { listing as L } from '../../data/listing.js';
+---
+<Layout title={`Statement of Information · ${L.addressLine} · Doorway`} description={`Statement of Information for ${L.addressLine}. Indicative selling price ${L.priceGuide.text}, prepared ${L.priceGuide.soiDate}.`} version="soi">
+  <section class="paper">
+    <article class="doc">
+      <p class="label">Fictional document for a design study</p>
+      <h1>Statement of Information</h1>
+      <p>Single residential property located in the Melbourne metropolitan area.</p>
+      <table class="spec">
+        <tr><th scope="row">Property</th><td>{L.addressLine}</td></tr>
+        <tr><th scope="row">Indicative selling price</th><td>{L.priceGuide.text}</td></tr>
+        <tr><th scope="row">Prepared</th><td><time datetime={L.priceGuide.soiDateISO}>{L.priceGuide.soiDate}</time></td></tr>
+        <tr><th scope="row">Property type</th><td>{L.type}, {L.beds} bedrooms</td></tr>
+        <tr><th scope="row">Agent</th><td>{L.office}</td></tr>
+      </table>
+    </article>
+  </section>
+</Layout>

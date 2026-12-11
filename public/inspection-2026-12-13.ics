@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Doorway (fictional)//Listing//EN
+BEGIN:VEVENT
+UID:wren-mews-2026-12-13@doorway.example
+DTSTAMP:20261211T000000Z
+DTSTART;TZID=Australia/Melbourne:20261213T103000
+DTEND;TZID=Australia/Melbourne:20261213T110000
+SUMMARY:Inspection: 3/27 Wren Mews, Northcote
+LOCATION:3/27 Wren Mews\, Northcote VIC 3070
+END:VEVENT
+END:VCALENDAR

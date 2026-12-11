@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Layout title="Doorway · Will It Fit design study" description="Two versions of one fictional listing, for testing how AI assistants read property pages." version="index">
+  <section class="paper">
+    <p class="label">Design study</p>
+    <h2 style="font-size:clamp(2.6rem,6vw,5rem)">One listing, two versions.</h2>
+    <p class="lead" style="max-width:40ch">Same fictional home, same facts, same look. Only how the facts are presented differs.</p>
+    <div class="versions">
+      <a href={`${base}typical/`}><h2>Typical listing</h2><p>Common agency-site patterns.</p></a>
+      <a href={`${base}optimised/`}><h2>Optimised listing</h2><p>Every buyer question answered in the page text.</p></a>
+    </div>
+  </section>
+</Layout>

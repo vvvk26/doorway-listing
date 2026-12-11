@@ -1,0 +1,38 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/manrope';
+import '../styles/residence.css';
+const { title, description, jsonld, version, overlay = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#16171b" />
+  <link rel="icon" href={`${base}img/favicon.svg`} type="image/svg+xml" />
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+</head>
+<body data-version={version}>
+  <header class:list={['site-head', { 'on-paper': !overlay }]}>
+    <a class="wordmark" href={`${base}`}>DOORWAY <span>NORTHCOTE</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#">Buy</a></li>
+        <li><a href="#">Sold</a></li>
+        <li><a href="#">Sell with us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main><slot /></main>
+  <footer class="site-foot" id="contact">
+    <p><strong>Doorway Northcote</strong> · 0491 570 156 · northcote@doorway.example</p>
+    <p>Doorway, this property and its details are fictional, made for a design study ("Will It Fit"). Not a real listing. The 3D house is a model built from the floor plan, not a photo.</p>
+  </footer>
+</body>
+</html>

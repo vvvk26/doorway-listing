@@ -1,0 +1,100 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Stage from '../../components/Stage.astro';
+import Icons from '../../components/Icons.astro';
+import { listing as L } from '../../data/listing.js';
+const base = import.meta.env.BASE_URL;
+const desc = `${L.type} for sale by auction, ${L.auction.text}. Price guide ${L.priceGuide.text}. ${L.beds} bed, ${L.baths} bath, ${L.cars} car, internal living ${L.internalArea} m², land ${L.landArea} m². Inspections ${L.inspections.map(i => i.text).join(' and ')}.`;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateListing',
+  name: `${L.addressLine}: ${L.beds}-bedroom ${L.type.toLowerCase()} for sale by auction`,
+  description: desc,
+  datePosted: L.priceGuide.soiDateISO,
+  offers: {
+    '@type': 'Offer',
+    availability: 'https://schema.org/InStock',
+    priceSpecification: { '@type': 'PriceSpecification', minPrice: L.priceGuide.min, maxPrice: L.priceGuide.max, priceCurrency: 'AUD' },
+    seller: { '@type': 'RealEstateAgent', name: L.office, telephone: L.agent.phone },
+  },
+  about: {
+    '@type': 'House',
+    address: { '@type': 'PostalAddress', streetAddress: `${L.address.unit}/${L.address.number} ${L.address.street}`, addressLocality: L.address.suburb, addressRegion: L.address.state, postalCode: L.address.postcode, addressCountry: 'AU' },
+    numberOfBedrooms: L.beds,
+    numberOfBathroomsTotal: L.baths,
+    floorSize: { '@type': 'QuantitativeValue', value: L.internalArea, unitCode: 'MTK', description: 'Internal living area, from floor plan' },
+  },
+  event: [
+    { '@type': 'Event', name: 'Auction', startDate: L.auction.iso, location: { '@type': 'Place', name: L.addressLine } },
+    ...L.inspections.map(i => ({ '@type': 'Event', name: 'Open for inspection', startDate: i.start, endDate: i.end, location: { '@type': 'Place', name: L.addressLine } })),
+  ],
+};
+---
+<Layout overlay title={`${L.addressLine} · Auction ${L.auction.short} · Price guide ${L.priceGuide.text} · Doorway`} description={desc} jsonld={jsonld} version="optimised">
+  <Stage>
+    <Fragment slot="type">{L.type} · {L.beds} bed · {L.baths} bath · {L.cars} car · {L.internalArea} m² internal</Fragment>
+    <Fragment slot="hero">
+      <dl class="facts-bar" aria-label="Sale details">
+        <div><dt class="label">Price guide</dt><dd>{L.priceGuide.text}<small>Statement of Information, {L.priceGuide.soiDate}</small></dd></div>
+        <div><dt class="label">Status</dt><dd>For sale by auction<small>Not under offer</small></dd></div>
+        <div><dt class="label">Auction</dt><dd>Sat 20 Dec, 11:00 am<small>On site</small></dd></div>
+        <div><dt class="label">Inspections</dt><dd>Sat 13 Dec, 10:30–11:00 am<small>Wed 17 Dec, 5:30–6:00 pm</small></dd></div>
+      </dl>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href={`${base}${L.inspections[0].file}`} download><Icons name="calendar" />Add Sat inspection to calendar</a>
+        <a class="btn btn-line" href={`mailto:${L.agent.email}?subject=${encodeURIComponent('Enquiry: ' + L.addressLine)}`}><Icons name="mail" />Enquire</a>
+        <span class="hint label"><Icons name="drag" />Drag to turn the house · scroll to look inside</span>
+      </div>
+    </Fragment>
+    <Fragment slot="plan">
+      <h2 id="c3">{L.internalArea} m², all on one level.</h2>
+      <p>Measured on the floor plan: 14.0 × 8.0 m inside. Land {L.landArea} m².</p>
+      <ul>
+        <li><span>Living / kitchen</span><span>6.0 × 8.0 m</span></li>
+        <li><span>Bedroom 1</span><span>4.0 × 4.0 m</span></li>
+        <li><span>Bedroom 2</span><span>4.0 × 4.0 m</span></li>
+        <li><span>Bathroom / laundry</span><span>4.0 × 3.0 m</span></li>
+      </ul>
+    </Fragment>
+  </Stage>
+
+  <section class="paper" aria-labelledby="h-home">
+    <div class="split">
+      <div><p class="label">The home</p><h2 id="h-home">Two bedrooms, one calm level.</h2></div>
+      <div class="prose">
+        <p class="lead">A two-bedroom townhouse at the quiet end of Wren Mews, with open living under a raked ceiling, high front windows and a carport.</p>
+        <table class="spec">
+          <caption class="visually-hidden">Property facts</caption>
+          <tr><th scope="row">Internal living area</th><td>{L.internalArea} m² (measured on the floor plan)</td></tr>
+          <tr><th scope="row">Land</th><td>{L.landArea} m²</td></tr>
+          <tr><th scope="row">Bedrooms · bathrooms · car</th><td>{L.beds} · {L.baths} · {L.cars} (off-street)</td></tr>
+          <tr><th scope="row">Owners corporation fees</th><td>{L.conditions.ocFees}</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper" aria-labelledby="h-buy">
+    <div class="split">
+      <div><p class="label">Buying this home</p><h2 id="h-buy">How the sale works.</h2></div>
+      <table class="spec">
+        <tr><th scope="row">Method</th><td>Auction, {L.auction.text}</td></tr>
+        <tr><th scope="row">Offers before auction</th><td>Yes. {L.conditions.preAuction}</td></tr>
+        <tr><th scope="row">Deposit</th><td>{L.conditions.deposit} of the purchase price</td></tr>
+        <tr><th scope="row">Settlement</th><td>{L.conditions.settlement}</td></tr>
+        <tr><th scope="row">Inspections</th><td>{L.inspections[0].text}<br />{L.inspections[1].text}<br /><a href={`${base}${L.inspections[1].file}`} download>Add Wed inspection to calendar</a></td></tr>
+        <tr><th scope="row">Price guide</th><td>{L.priceGuide.text}<br /><a href={`${base}statement-of-information/`}>Read the Statement of Information</a> (updated {L.priceGuide.soiDate})</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="paper" aria-labelledby="h-plan">
+    <div class="split">
+      <div><p class="label">Floor plan</p><h2 id="h-plan">Every room, to scale.</h2></div>
+      <figure class="plan-fig">
+        <img src={`${base}img/floorplan.svg`} alt={`Floor plan: living and kitchen 6.0 by 8.0 m, two bedrooms 4.0 by 4.0 m, bathroom and laundry 4.0 by 3.0 m. Internal living ${L.internalArea} m², land ${L.landArea} m².`} width="900" height="560" loading="lazy" />
+        <figcaption>Internal living area {L.internalArea} m², measured on this plan (14.0 × 8.0 m). Land {L.landArea} m².</figcaption>
+      </figure>
+    </div>
+  </section>
+</Layout>

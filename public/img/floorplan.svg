@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="ft fd" font-family="Overpass, Arial, sans-serif">
+  <title id="ft">Floor plan, 3/27 Wren Mews</title>
+  <desc id="fd">Single-level plan, 14.0 by 8.0 metres internal: living and kitchen 6.0 by 8.0 m, bedroom 1 4.0 by 4.0 m, bedroom 2 4.0 by 4.0 m, bathroom and laundry 4.0 by 3.0 m, hall. Internal living area 112 square metres. Land 165 square metres.</desc>
+  <rect width="900" height="560" fill="#efeae2"/>
+  <!-- 1 m = 50 px; plan origin (60,60); 14 x 8 m = 700 x 400 px -->
+  <g fill="none" stroke="#1d1c1a" stroke-width="8" stroke-linejoin="miter">
+    <rect x="60" y="60" width="700" height="400"/>
+  </g>
+  <g stroke="#1d1c1a" stroke-width="5">
+    <path d="M360 60 V460"/>        <!-- living | rest at 6.0 m -->
+    <path d="M560 60 V260"/>        <!-- bed1 | bed2 at 10.0 m -->
+    <path d="M360 260 H760"/>       <!-- bedrooms | lower -->
+    <path d="M560 310 V460"/>       <!-- hall | bath -->
+    <path d="M560 310 H760"/>
+  </g>
+  <!-- door gaps -->
+  <g stroke="#efeae2" stroke-width="9">
+    <path d="M360 330 V390"/><path d="M420 260 H470"/><path d="M620 260 H670"/><path d="M560 370 V420"/><path d="M130 460 H200"/>
+  </g>
+  <g fill="#1d1c1a" text-anchor="middle">
+    <text x="210" y="250" font-size="26" font-weight="800">LIVING / KITCHEN</text>
+    <text x="210" y="282" font-size="20">6.0 × 8.0 m</text>
+    <text x="460" y="150" font-size="22" font-weight="800">BED 1</text>
+    <text x="460" y="178" font-size="18">4.0 × 4.0 m</text>
+    <text x="660" y="150" font-size="22" font-weight="800">BED 2</text>
+    <text x="660" y="178" font-size="18">4.0 × 4.0 m</text>
+    <text x="460" y="370" font-size="20" font-weight="800">HALL</text>
+    <text x="660" y="380" font-size="20" font-weight="800">BATH / LDRY</text>
+    <text x="660" y="405" font-size="18">4.0 × 3.0 m</text>
+  </g>
+  <!-- dimension lines -->
+  <g stroke="#8c6a43" stroke-width="2" fill="#8c6a43">
+    <path d="M60 500 H760 M60 492 V508 M760 492 V508"/>
+    <path d="M800 60 V460 M792 60 H808 M792 460 H808"/>
+  </g>
+  <text x="410" y="530" text-anchor="middle" font-size="20" fill="#8c6a43">14.0 m</text>
+  <text x="835" y="268" text-anchor="middle" font-size="20" fill="#8c6a43" transform="rotate(90 835 260)">8.0 m</text>
+  <g>
+    <rect x="60" y="14" width="330" height="34" rx="6" fill="#1d1c1a"/>
+    <text x="74" y="38" font-size="20" font-weight="800" fill="#efeae2">INTERNAL 112 m² · LAND 165 m²</text>
+  </g>
+</svg>
